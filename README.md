@@ -28,7 +28,7 @@ Focus Tab Audio 會自動處理：**切到哪個分頁，就只有那個分頁�
 4. 按工具列的拼圖圖示，把 Focus Tab Audio 釘選出來
 5. 如果之前在「網站設定 → 音訊」把該網站設成靜音，請改回「自動」，否則所有分頁都會沒聲音
 
-Edge 等 Chromium 瀏覽器也能用同樣方式載入。
+Edge 等 Chromium 瀏覽器理論上也能用同樣方式載入（未實測）。
 
 ## 加入網站
 
@@ -71,9 +71,11 @@ core.js         純邏輯：網域比對、計算哪些分頁要靜音
 popup.*         工具列彈出視窗
 options.*       設定頁
 test/run.mjs    用模擬的 chrome API 測試背景邏輯
+icons/          擴充圖示
+docs/           README 用的截圖
 ```
 
-執行測試（需要 Node.js 18 以上，不需開 Chrome）：
+執行測試（需要 Node.js 20.19 / 22.7 以上，不需開 Chrome）：
 
 ```bash
 node test/run.mjs
