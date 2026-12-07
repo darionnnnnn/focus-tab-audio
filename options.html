@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<title>Focus Tab Audio 設定</title>
+<style>
+  body { font: 14px -apple-system, "PingFang TC", sans-serif; max-width: 560px; margin: 32px auto; color: #222; padding: 0 16px; }
+  h1 { font-size: 20px; }
+  h2 { font-size: 15px; margin-top: 28px; }
+  textarea { width: 100%; height: 160px; font: 13px ui-monospace, Menlo, monospace; box-sizing: border-box; }
+  .muted { color: #666; font-size: 13px; }
+  label { display: block; margin: 6px 0; }
+  button { padding: 6px 18px; font-size: 14px; margin-top: 10px; }
+  #saved { color: #188038; margin-left: 10px; }
+</style>
+</head>
+<body>
+  <h1>Focus Tab Audio</h1>
+  <label><input type="checkbox" id="enabled"> 啟用</label>
+
+  <h2>站台清單</h2>
+  <p class="muted">清單內的站台只有目前看著的分頁有聲音；看著清單外的網站時，清單內站台的分頁全部靜音。清單外的網站不受影響。一行一個網域，例如 <code>youtube.com</code>。填父網域會一併涵蓋子網域（<code>example.com</code> 包含 <code>m.example.com</code>）。也可以直接貼網址。</p>
+  <textarea id="sites" spellcheck="false"></textarea>
+
+  <h2>多個視窗時（即時生效）</h2>
+  <label><input type="radio" name="mode" value="single"> 只有目前作用中視窗裡看著的分頁出聲</label>
+  <label><input type="radio" name="mode" value="perWindow"> 每個視窗各自看著的分頁都出聲</label>
+
+  <button id="save">儲存站台清單</button><span id="saved"></span>
+  <p class="muted" style="margin-top:24px">注意：若在 Chrome「網站設定 → 音訊」把站台設成靜音，所有分頁都會沒聲音，請改回「自動」或「允許」再使用本擴充。手動靜音的分頁不會被本擴充解除。</p>
+  <script type="module" src="options.js"></script>
+</body>
+</html>
